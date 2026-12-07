@@ -514,11 +514,8 @@ export function initSiteMotion(): void {
   };
 
   if (stage && !prefersReducedMotion) {
-    const mm = gsap.matchMedia();
-
-    mm.add('(min-width: 961px)', () => {
-
-      const depthNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-depth]')).map((el) => ({
+    const isMobileViewport = window.matchMedia('(max-width: 960px)').matches;
+    const depthNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-depth]')).map((el) => ({
         el,
         factor: Number.parseFloat(el.dataset.depth ?? '0') || 0,
       }));
@@ -746,7 +743,7 @@ export function initSiteMotion(): void {
         scrollTrigger: {
           trigger: stage,
           start: 'top top',
-          end: '+=820%',
+          end: isMobileViewport ? '+=620%' : '+=820%',
           pin: true,
           pinSpacing: true,
           scrub: 0.22,
@@ -830,15 +827,6 @@ export function initSiteMotion(): void {
       masterTl.addLabel('shot-07', 21.5);
 
       syncFrameState(0, 0);
-
-      return () => {
-        if (isFinePointerGlobal) {
-          window.removeEventListener('pointermove', onPointerMove);
-          gsap.ticker.remove(updateDepthLerp);
-        }
-        masterTl = null;
-      };
-    });
   }
 
   jumpBtns.forEach((btn) => {
