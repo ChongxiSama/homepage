@@ -165,6 +165,22 @@ const coreLabs = LAB_ITEMS;
                   <p class="s3-case-copy" id="s3-copy">{CASE_STUDIES[0].architecture}</p>
                   <p class="s3-case-stack" id="s3-stack">{CASE_STUDIES[0].stack.join(' / ')}</p>
                 </article>
+
+                <div class="s3-cases-mobile">
+                  {CASE_STUDIES.map((item) => (
+                    <article class="s3-case-mobile-item">
+                      <div class="s3-case-meta">
+                        <span class="s3-case-code">{item.code}</span>
+                        <span style="color: var(--dim);">
+                          {item.sector} · {item.year}
+                        </span>
+                      </div>
+                      <h3 class="s3-case-title">{item.title}</h3>
+                      <p class="s3-case-copy">{item.architecture}</p>
+                      <p class="s3-case-stack">{item.stack.join(' / ')}</p>
+                    </article>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
