@@ -1,0 +1,355 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  SITE_META,
+  MANIFESTO_TEXT,
+  DISCIPLINE_SPECS,
+  CASE_STUDIES,
+  LAB_ITEMS,
+  PRINCIPLES,
+  getLatestWriting,
+} from '../data/site';
+
+const posts = await getLatestWriting(4);
+const corePrinciples = PRINCIPLES.slice(0, 3);
+const coreLabs = LAB_ITEMS;
+---
+
+<BaseLayout>
+  <div class="cinema-stage" id="cinema-stage" data-bg="dark">
+    <div class="camera-tilt" id="camera-tilt">
+      <div class="world-camera" id="world-camera">
+        <div class="corridor-plane corridor-floor" aria-hidden="true"></div>
+        <div class="corridor-plane corridor-ceiling" aria-hidden="true"></div>
+
+        <section
+          id="shot-01"
+          class="film-shot shot-dark is-interactive"
+          data-x="0"
+          data-y="0"
+          data-z="0"
+          aria-label="Opening"
+        >
+          <div class="z-backdrop" data-depth="0.08" aria-hidden="true">
+            <img
+              src="/images/hero-horizon.webp"
+              alt=""
+              width="1376"
+              height="768"
+              class="shot-bg-img"
+              loading="eager"
+              decoding="async"
+              fetchpriority="high"
+            />
+            <div class="shot-bg-scrim-hero"></div>
+          </div>
+          <div class="z-ghost" data-depth="0.1" aria-hidden="true">
+            <span class="z-ghost-num">01</span>
+          </div>
+
+          <div class="swiss-grid">
+            <div class="s1-hero-col">
+              <h1 class="s1-title split-hero" id="s1-title" data-depth="0.45" data-splitting aria-label="Chongxi">
+                Chongxi
+              </h1>
+              <p class="s1-sub" id="s1-sub" data-depth="0.22" aria-live="polite">
+                developer
+              </p>
+            </div>
+
+            <div class="s1-meta-col">
+              <div>
+                ENTITY
+                <strong>{SITE_META.organization}</strong>
+              </div>
+              <div>
+                LOCAL TIME
+                <strong id="live-clock">{SITE_META.timezone}</strong>
+              </div>
+              <div>
+                DIRECTION
+                <strong>SCROLL &#8595;</strong>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="shot-02"
+          class="film-shot shot-paper"
+          data-x="0"
+          data-y="0"
+          data-z="-1800"
+          aria-label="Practice"
+        >
+          <div class="z-ghost" data-depth="0.08" aria-hidden="true">
+            <span class="z-ghost-num">02</span>
+          </div>
+
+          <div class="swiss-grid">
+            <div class="col-left">
+              <p class="swiss-kicker">02 / Practice</p>
+              <h2 class="swiss-h2 split-title" id="s2-title" data-splitting aria-label="Craft & Form">
+                Craft &amp; Form
+              </h2>
+            </div>
+
+            <div class="col-right">
+              <p class="s2-manifesto split-words" id="s2-manifesto" data-splitting="words">
+                I build software, design <strong class="kw">architecture</strong>, and spend time studying why tools
+                feel right and structures endure. Good work carries two opposing temperaments: disciplined as{' '}
+                <strong class="kw">classic print</strong>, yet unforgiving as an{' '}
+                <strong class="kw">experiment</strong>. Overthinking is my default—fortunately, drafts{' '}
+                <strong class="kw">never stay local</strong>.
+              </p>
+
+              <div class="s2-specs">
+                {DISCIPLINE_SPECS.map((spec) => (
+                  <article class="spec-col">
+                    <span class="spec-num">{spec.index}</span>
+                    <h3 class="spec-name">{spec.name}</h3>
+                    <p class="spec-focus">{spec.focus}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="shot-03"
+          class="film-shot shot-dark"
+          data-x="2200"
+          data-y="0"
+          data-z="-2200"
+          aria-label="Selected Work"
+        >
+          <div class="z-backdrop" data-depth="0.08" aria-hidden="true">
+            <img
+              src="/images/work-monolith.webp"
+              alt=""
+              width="1376"
+              height="768"
+              class="shot-bg-img"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="shot-bg-scrim-work"></div>
+          </div>
+          <div class="z-ghost" data-depth="0.1" aria-hidden="true">
+            <span class="z-ghost-num">03</span>
+          </div>
+
+          <div class="swiss-grid">
+            <div class="col-left">
+              <p class="swiss-kicker">03 / Selected Work</p>
+              <h2 class="swiss-h2 split-title" id="s3-title" data-depth="0.22" data-splitting aria-label="Field Record">
+                Field Record
+              </h2>
+              <p class="s3-note">Every chapter built on the frontier of its moment.</p>
+              <p class="s3-counter" id="s3-counter">RECORD 01 / 03</p>
+            </div>
+
+            <div class="col-right">
+              <div class="s3-cases" id="s3-case-stage" data-cases={JSON.stringify(CASE_STUDIES)}>
+                <article class="s3-case-active">
+                  <div class="s3-case-meta" id="s3-meta-row">
+                    <span class="s3-case-code" id="s3-code">{CASE_STUDIES[0].code}</span>
+                    <span style="color: var(--dim);" id="s3-sector">
+                      {CASE_STUDIES[0].sector} · {CASE_STUDIES[0].year}
+                    </span>
+                  </div>
+                  <h3 class="s3-case-title" id="s3-morph-title" aria-live="polite">
+                    {CASE_STUDIES[0].title}
+                  </h3>
+                  <p class="s3-case-copy" id="s3-copy">{CASE_STUDIES[0].architecture}</p>
+                  <p class="s3-case-stack" id="s3-stack">{CASE_STUDIES[0].stack.join(' / ')}</p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="shot-04"
+          class="film-shot shot-stone"
+          data-x="2200"
+          data-y="-1350"
+          data-z="-2600"
+          aria-label="Principles"
+        >
+          <div class="z-ghost" data-depth="0.08" aria-hidden="true">
+            <span class="z-ghost-num">04</span>
+          </div>
+
+          <div class="swiss-grid">
+            <div class="col-left">
+              <p class="swiss-kicker">04 / Principles</p>
+              <h2 class="swiss-h2 split-title" id="s4-title" data-splitting aria-label="How I Build">
+                How I Build
+              </h2>
+            </div>
+
+            <div class="col-right">
+              <div class="s4-table">
+                {corePrinciples.map((p) => (
+                  <article class="s4-row s4-reveal">
+                    <span class="s4-num">{p.num}</span>
+                    <h3>{p.title}</h3>
+                    <p>{p.body}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="shot-05"
+          class="film-shot shot-dark"
+          data-x="0"
+          data-y="-1350"
+          data-z="-4200"
+          aria-label="Independent Lab"
+        >
+          <div class="z-ghost" data-depth="0.1" aria-hidden="true">
+            <span class="z-ghost-num">05</span>
+          </div>
+
+          <div class="swiss-grid">
+            <div class="col-left">
+              <p class="swiss-kicker">05 / Independent Lab</p>
+              <h2 class="swiss-h2 split-title" id="s5-title" data-splitting aria-label="Live Builds">
+                Live Builds
+              </h2>
+              <a
+                href={SITE_META.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="s5-archive swiss-ext-link"
+              >
+                <span>github.com/ChongxiSama</span>
+                <svg class="ico-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" /></svg>
+              </a>
+            </div>
+
+            <div class="col-right">
+              <div class="s5-lab-table">
+                {coreLabs.map((item) => (
+                  <a
+                    href={item.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="s5-lab-row s5-reveal"
+                  >
+                    <div class="s5-lab-head">
+                      <span class="s5-lab-code">{item.code}</span>
+                      <span class="s5-lab-name">{item.name}</span>
+                      <span class="s5-lab-kind">{item.kind}</span>
+                      <svg class="ico-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" /></svg>
+                    </div>
+                    <p class="s5-lab-summary">{item.summary}</p>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="shot-06"
+          class="film-shot shot-paper"
+          data-x="-2000"
+          data-y="-1350"
+          data-z="-5600"
+          aria-label="Writing"
+        >
+          <div class="z-ghost" data-depth="0.08" aria-hidden="true">
+            <span class="z-ghost-num">06</span>
+          </div>
+
+          <div class="swiss-grid">
+            <div class="col-left">
+              <p class="swiss-kicker">06 / Coffee House</p>
+              <h2 class="swiss-h2 split-title" id="s6-title" data-splitting aria-label="Writing">
+                Writing
+              </h2>
+              <a
+                href={SITE_META.blog}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="s6-archive swiss-ext-link"
+              >
+                <span>xice.cx</span>
+                <svg class="ico-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" /></svg>
+              </a>
+            </div>
+
+            <div class="col-right">
+              <div class="s6-list">
+                {posts.map((post) => (
+                  <a
+                    href={post.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="s6-row s6-reveal"
+                  >
+                    <time class="s6-date">{post.date}</time>
+                    <h3 class="s6-title">{post.title}</h3>
+                    <svg class="ico-arrow" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 9.5L9.5 2.5M4 2.5H9.5V8" /></svg>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section
+          id="shot-07"
+          class="film-shot shot-dark"
+          data-x="0"
+          data-y="0"
+          data-z="-7400"
+          aria-label="Connect"
+        >
+          <div class="z-backdrop" data-depth="0.08" aria-hidden="true">
+            <img
+              src="/images/hero-horizon.webp"
+              alt=""
+              width="1376"
+              height="768"
+              class="shot-bg-img s7-bg-img"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="shot-bg-scrim-finale"></div>
+          </div>
+
+          <div class="s7-stage">
+            <blockquote class="s7-quote">
+              <span class="s7-quote-line s7-quote-a">Magnificent</span>
+              <span class="s7-quote-line s7-quote-b">Desolation</span>
+            </blockquote>
+
+            <div class="s7-closing">
+              <p class="s7-prompt">Let&rsquo;s make something.</p>
+              <div class="s7-email-row">
+                <button
+                  type="button"
+                  id="copy-email-btn"
+                  class="s7-email split-sweep"
+                  data-splitting
+                  data-email={SITE_META.email}
+                  aria-label={SITE_META.email}
+                >
+                  {SITE_META.email}
+                </button>
+                <span id="copy-hint" class="s7-copied" aria-live="polite"></span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

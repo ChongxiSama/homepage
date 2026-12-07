@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://chongxi.us/sitemap.xml

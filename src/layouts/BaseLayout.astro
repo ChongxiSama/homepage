@@ -1,0 +1,150 @@
+---
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/600.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/lora/400.css';
+import '@fontsource/lora/500.css';
+import '@fontsource/lora/600.css';
+import '@fontsource/lora/400-italic.css';
+import '@fontsource/cormorant-garamond/300-italic.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Chongxi's Homepage | CEPATO",
+  description = 'Chongxi (CEPATO). Independent developer, software architect, and AI full-stack product manager. Building software end to end across React, Next.js, Go, Web3, and Android.',
+} = Astro.props;
+
+const canonicalUrl = 'https://chongxi.us/';
+const ogImage = 'https://chongxi.us/images/hero-horizon.jpg';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': 'https://chongxi.us/#person',
+      name: 'Chongxi',
+      alternateName: ['xi', '重熙', 'Chongxi3555'],
+      url: canonicalUrl,
+      image: 'https://github.com/ChongxiSama.png',
+      identifier: '0009-0007-9348-1534',
+      email: 'mailto:qwq@chongxi.us',
+      jobTitle: 'AI Full-Stack PM & Software Architect',
+      worksFor: {
+        '@type': 'Organization',
+        name: 'CEPATO',
+      },
+      description,
+      knowsAbout: [
+        'Software Architecture',
+        'React',
+        'Next.js',
+        'Go',
+        'TypeScript',
+        'Serverless',
+        'Web3',
+        'AI Product Development',
+        'Android',
+      ],
+      sameAs: [
+        'https://xice.cx/',
+        'https://github.com/ChongxiSama',
+        'https://t.me/CEPATECH',
+        'https://orcid.org/0009-0007-9348-1534',
+        'https://steamcommunity.com/id/CEPATO/',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://chongxi.us/#website',
+      url: canonicalUrl,
+      name: "Chongxi's Digital Hub",
+      inLanguage: 'en-US',
+      publisher: { '@id': 'https://chongxi.us/#person' },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': 'https://chongxi.us/#profilepage',
+      url: canonicalUrl,
+      name: title,
+      isPartOf: { '@id': 'https://chongxi.us/#website' },
+      mainEntity: { '@id': 'https://chongxi.us/#person' },
+      inLanguage: 'en-US',
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Chongxi" />
+    <meta name="robots" content="index, follow" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#111110" />
+
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="image" type="image/webp" href="/images/hero-horizon.webp" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" href="/images/work-monolith.webp" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Chongxi's Digital Hub" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+
+    <div class="cursor-core" id="cursor-core" aria-hidden="true"></div>
+    <div class="cursor-frame" id="cursor-frame" aria-hidden="true">
+      <span class="cf-c cf-tl"></span>
+      <span class="cf-c cf-tr"></span>
+      <span class="cf-c cf-bl"></span>
+      <span class="cf-c cf-br"></span>
+    </div>
+
+    <nav class="reel-hud" id="reel-hud" data-surface="dark" aria-label="Chapters">
+      <div class="hud-dots">
+        <button type="button" data-jump="shot-01" aria-label="Shot 01 Opening" aria-current="true">01</button>
+        <button type="button" data-jump="shot-02" aria-label="Shot 02 Practice">02</button>
+        <button type="button" data-jump="shot-03" aria-label="Shot 03 Work">03</button>
+        <button type="button" data-jump="shot-04" aria-label="Shot 04 Principles">04</button>
+        <button type="button" data-jump="shot-05" aria-label="Shot 05 Lab">05</button>
+        <button type="button" data-jump="shot-06" aria-label="Shot 06 Writing">06</button>
+        <button type="button" data-jump="shot-07" aria-label="Shot 07 Connect">07</button>
+      </div>
+      <span class="hud-z" id="hud-pct">00%</span>
+    </nav>
+
+    <main>
+      <slot />
+    </main>
+
+    <script>
+      import { initSiteMotion } from '../scripts/motion';
+      initSiteMotion();
+    </script>
+  </body>
+</html>
